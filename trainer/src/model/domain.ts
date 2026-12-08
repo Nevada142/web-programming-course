@@ -61,7 +61,7 @@ export function findTask(set: TrainingSet, taskId: string): Task | undefined {
   return undefined;
 }
 
-// 2. Фильтр по теме. Регистр не важен. Пустая строка → все задания.
+// 2. Фильтр по теме. Регистр не важен. Пустая строка -> все задания.
 // Возвращает новый массив, не мутирует вход.
 export function filterTasks(tasks: Task[], topic: string): Task[] {
   const query = topic.trim().toLowerCase();
@@ -127,13 +127,25 @@ export function getProgress(set: TrainingSet, answers: Answer[]): Progress {
   return { filled: filled, total: total };
 }
 
-// --- Типы для L5 ---
+// --- Типы для L5–L6 ---
+
+export type AvailableSetSummary = {
+  id: string;
+  title: string;
+  taskCount: number;
+};
+
+export type AvailableSetsResponse = {
+  sets: AvailableSetSummary[];
+  currentAttemptId: string | null;
+};
 
 export type Attempt = {
   id: string;
   setId: string;
   status: "in-progress" | "submitted";
   answers: Answer[];
+  tasks?: Task[];
 };
 
 export type ResultItem = {
